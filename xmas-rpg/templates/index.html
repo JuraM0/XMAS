@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block extra_styles %}
+        .subtitle {
+            margin: 0 0 20px;
+            color: #dfeadf;
+            font-size: clamp(.95rem, 2.5vw, 1.15rem);
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: minmax(250px, 1fr) minmax(220px, 320px);
+            align-items: center;
+            gap: 28px;
+        }
+
+        .tree-wrap {
+            min-height: 520px;
+            display: grid;
+            place-items: center;
+        }
+
+        .tree {
+            width: min(540px, 100%);
+            height: auto;
+            filter: drop-shadow(0 22px 18px rgba(0, 0, 0, .35));
+        }
+
+        .tree-layer { fill: #17643a; }
+        .tree-layer.mid { fill: #1f7a47; }
+        .trunk { fill: #704721; }
+
+        .decoration {
+            opacity: 0;
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: opacity .35s ease, transform .35s ease;
+            pointer-events: none;
+        }
+
+        .decoration.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .lights { fill: #ffb21c; stroke: #fff0a6; stroke-width: 4; }
+        .candle { fill: #fff4bd; stroke: #e3a92c; stroke-width: 3; }
+        .flame { fill: #ffb000; stroke: #fff1a8; stroke-width: 2; }
+        .chain { fill: none; stroke: #d7b44a; stroke-width: 5; stroke-linecap: round; }
+        .ball { stroke: #fff4bd; stroke-width: 2; }
+        .ball.red { fill: #df4242; }
+        .ball.blue { fill: #4b86d9; }
+        .ball.purple { fill: #9a55b5; }
+        .ball.gold { fill: #dcb33b; }
+
+        .controls {
+            display: grid;
+            gap: 12px;
+            padding: 18px;
+            border: 1px solid rgba(255, 215, 106, .28);
+            border-radius: 18px;
+            background: rgba(4, 31, 20, .82);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, .25);
+            text-align: left;
+        }
+
+        .controls h2 {
+            margin: 0 0 4px;
+            color: var(--gold);
+            text-align: center;
+            font-size: 1.35rem;
+        }
+
+        .control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .06);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .control input {
+            width: 20px;
+            height: 20px;
+            accent-color: #e0b84b;
+            cursor: pointer;
+        }
+
+        .all-control {
+            margin-top: 4px;
+            border: 1px solid rgba(255, 215, 106, .35);
+            background: rgba(224, 184, 75, .12);
+            font-weight: bold;
+        }
+
+        @media (max-width: 760px) {
+            .app { grid-template-columns: 1fr; }
+            .tree-wrap { min-height: 410px; }
+            .controls { width: min(420px, 100%); justify-self: center; }
+        }
+{% endblock %}
+
+{% block content %}
+<h1>Vánoční stromek</h1>
+<p class="subtitle">Vyber, jakou výzdobu na stromek zapneš.</p>
+
+<section class="app">
+    <div class="tree-wrap" aria-label="Nákres vánočního stromku">
+        <svg class="tree" viewBox="0 0 520 600" role="img" aria-label="Vánoční stromek">
+            <rect width="520" height="600" fill="transparent"/>
+            <path class="trunk" d="M230 490h60v90h-60z"/>
+
+            <path class="tree-layer" d="M260 38 410 275H110z"/>
+            <path class="tree-layer mid" d="M260 170 455 430H65z"/>
+            <path class="tree-layer" d="M260 325 430 515H90z"/>
+
+            <g class="decoration chain-decoration">
+                <path class="chain" d="M150 230 C210 275, 315 275, 370 220"/>
+                <path class="chain" d="M118 335 C205 390, 330 390, 405 320"/>
+                <path class="chain" d="M110 440 C205 505, 330 500, 415 425"/>
+            </g>
+
+            <g class="decoration balls-decoration">
+                <circle class="ball red" cx="260" cy="145" r="14"/>
+                <circle class="ball gold" cx="205" cy="220" r="16"/>
+                <circle class="ball blue" cx="322" cy="230" r="15"/>
+                <circle class="ball purple" cx="155" cy="335" r="17"/>
+                <circle class="ball gold" cx="258" cy="355" r="16"/>
+                <circle class="ball red" cx="365" cy="350" r="17"/>
+                <circle class="ball blue" cx="205" cy="445" r="18"/>
+                <circle class="ball purple" cx="310" cy="470" r="18"/>
+            </g>
+
+            <g class="decoration candles-decoration">
+                <g transform="translate(172 185)"><rect class="candle" x="-8" y="0" width="16" height="42" rx="3"/><ellipse class="flame" cx="0" cy="-11" rx="8" ry="14"/></g>
+                <g transform="translate(350 205)"><rect class="candle" x="-8" y="0" width="16" height="42" rx="3"/><ellipse class="flame" cx="0" cy="-11" rx="8" ry="14"/></g>
+                <g transform="translate(260 300)"><rect class="candle" x="-8" y="0" width="16" height="42" rx="3"/><ellipse class="flame" cx="0" cy="-11" rx="8" ry="14"/></g>
+                <g transform="translate(135 405)"><rect class="candle" x="-8" y="0" width="16" height="42" rx="3"/><ellipse class="flame" cx="0" cy="-11" rx="8" ry="14"/></g>
+                <g transform="translate(390 425)"><rect class="candle" x="-8" y="0" width="16" height="42" rx="3"/><ellipse class="flame" cx="0" cy="-11" rx="8" ry="14"/></g>
+            </g>
+
+            <polygon points="260,5 273,34 304,34 279,52 288,83 260,64 232,83 241,52 216,34 247,34" fill="#ffd76a" stroke="#fff5b3" stroke-width="3"/>
+        </svg>
+    </div>
+
+    <div class="controls" role="group" aria-label="Výběr vánočních ozdob">
+        <h2>Výzdoba stromku</h2>
+
+        <label class="control">
+            <input type="checkbox" id="candles">
+            <span>🕯️ Svíčky</span>
+        </label>
+
+        <label class="control">
+            <input type="checkbox" id="chain">
+            <span>✨ Řetěz</span>
+        </label>
+
+        <label class="control">
+            <input type="checkbox" id="balls">
+            <span>🔴 Koule</span>
+        </label>
+
+        <label class="control all-control">
+            <input type="checkbox" id="all">
+            <span>🎄 Vše společně</span>
+        </label>
+    </div>
+</section>
+
+<script>
+    const controls = {
+        candles: document.querySelector("#candles"),
+        chain: document.querySelector("#chain"),
+        balls: document.querySelector("#balls")
+    };
+    const allControl = document.querySelector("#all");
+
+    function syncDecorations() {
+        for (const [name, checkbox] of Object.entries(controls)) {
+            document.querySelector(`.${name}-decoration`)
+                .classList.toggle("visible", checkbox.checked);
+        }
+
+        allControl.checked = Object.values(controls).every(item => item.checked);
+    }
+
+    Object.values(controls).forEach(control => {
+        control.addEventListener("change", syncDecorations);
+    });
+
+    allControl.addEventListener("change", () => {
+        Object.values(controls).forEach(control => {
+            control.checked = allControl.checked;
+        });
+        syncDecorations();
+    });
+</script>
+{% endblock %}

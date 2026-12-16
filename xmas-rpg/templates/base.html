@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vánoční stromek</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --gold: #ffd76a;
+            --cream: #fff8dc;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--cream);
+            background:
+                radial-gradient(circle at 50% 25%, rgba(255, 215, 106, .12), transparent 30%),
+                linear-gradient(145deg, #091d16, #123d2a 60%, #07130f);
+        }
+
+        main {
+            width: min(940px, 94vw);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: var(--gold);
+            font-size: clamp(2rem, 6vw, 4.2rem);
+            letter-spacing: .04em;
+            text-shadow: 0 0 22px rgba(255, 215, 106, .25);
+        }
+
+        {% block extra_styles %}{% endblock %}
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Vánoční stromeček</h1>
+
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
